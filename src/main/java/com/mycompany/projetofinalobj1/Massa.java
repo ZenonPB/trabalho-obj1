@@ -4,6 +4,7 @@
  */
 package com.mycompany.projetofinalobj1;
 
+import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 
 /**
@@ -14,74 +15,18 @@ public class Massa extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Massa.class.getName());
 
+    private Conversor conversor = new Conversor();
+    private DefaultListModel<ItemHistorico> historico = new DefaultListModel<>();
+
     /**
      * Creates new form Massa
      */
     public Massa() {
         initComponents();
+        ListaHistorico.setModel(historico);
+        getRootPane().setDefaultButton(btnConverter); // Enter converte
     }
     
-    public double converter(String de, String para, double valor) {
-        
-        double unidadeInicial = 0;
-        
-        switch (de) {
-            case "Miligrama":
-                unidadeInicial = valor / 1000;
-                break;
-            case "Centigrama":
-                unidadeInicial = valor / 100;
-                break;
-            case "Decigrama":
-                unidadeInicial = valor / 10;
-                break;
-            case "Grama":
-                unidadeInicial = valor;
-                break;
-            case "Decagrama":
-                unidadeInicial = valor * 10;
-                break;
-            case "Hectograma":
-                unidadeInicial = valor * 100;
-                break;
-            case "Quilograma":
-                unidadeInicial = valor * 1000;
-                break;
-            case "Tonelada":
-                unidadeInicial = valor * 1000000;
-                break;
-        
-        }
-        
-        switch (para) {
-            case "Miligrama":
-                return unidadeInicial * 1000;
-
-            case "Centigrama":
-                return unidadeInicial * 100;
-
-            case "Decigrama":
-                return unidadeInicial * 10;
-
-            case "Grama":
-                return unidadeInicial;
-
-            case "Decagrama":
-                return unidadeInicial / 10;
-
-            case "Hectograma":
-                return unidadeInicial / 100;
-
-            case "Quilograma":
-                return unidadeInicial / 1000;
-
-            case "Tonelada":
-                return unidadeInicial / 1000000;
-        }
-
-        return 0;
-    }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -91,6 +36,7 @@ public class Massa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         txtValor = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
@@ -100,13 +46,16 @@ public class Massa extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         btnConverter = new javax.swing.JButton();
         RetornoUnidade = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        ListaHistorico = new javax.swing.JList<>();
+        btnLimpar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Massa");
-        getContentPane().setLayout(new java.awt.GridLayout(5, 2, 10, 10));
+        jPanel1.setLayout(new java.awt.GridLayout(5, 2, 10, 10));
 
         jLabel1.setText("Valor:");
-        getContentPane().add(jLabel1);
+        jPanel1.add(jLabel1);
 
         txtValor.setColumns(10);
         txtValor.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -114,30 +63,40 @@ public class Massa extends javax.swing.JFrame {
                 txtValorKeyTyped(evt);
             }
         });
-        getContentPane().add(txtValor);
+        jPanel1.add(txtValor);
 
         jLabel2.setText("Converter de:");
-        getContentPane().add(jLabel2);
+        jPanel1.add(jLabel2);
 
         SelectUnidade1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Miligrama", "Centigrama", "Decigrama", "Grama", "Decagrama", "Hectograma", "Quilograma", "Tonelada" }));
-        getContentPane().add(SelectUnidade1);
+        jPanel1.add(SelectUnidade1);
 
         jLabel3.setText("Para:");
-        getContentPane().add(jLabel3);
+        jPanel1.add(jLabel3);
 
         SelectUnidade2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Miligrama", "Centigrama", "Decigrama", "Grama", "Decagrama", "Hectograma", "Quilograma", "Tonelada" }));
-        getContentPane().add(SelectUnidade2);
-        getContentPane().add(jLabel4);
+        jPanel1.add(SelectUnidade2);
+        jPanel1.add(jLabel4);
 
         btnConverter.setText("Converter");
         btnConverter.addActionListener(this::btnConverterActionPerformed);
-        getContentPane().add(btnConverter);
+        jPanel1.add(btnConverter);
 
         RetornoUnidade.setText("Unidade convertida: ");
         RetornoUnidade.setMaximumSize(new java.awt.Dimension(300, 16));
         RetornoUnidade.setMinimumSize(new java.awt.Dimension(300, 16));
         RetornoUnidade.setPreferredSize(new java.awt.Dimension(300, 16));
-        getContentPane().add(RetornoUnidade);
+        jPanel1.add(RetornoUnidade);
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.NORTH);
+
+        jScrollPane1.setViewportView(ListaHistorico);
+
+        getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        btnLimpar.setText("Limpar histórico");
+        btnLimpar.addActionListener(this::btnLimparActionPerformed);
+        getContentPane().add(btnLimpar, java.awt.BorderLayout.SOUTH);
 
         pack();
         setLocationRelativeTo(null);
@@ -155,13 +114,17 @@ public class Massa extends javax.swing.JFrame {
         
         try {
             double valor = Double.parseDouble(txtValor.getText());
-            double resultado = converter(de, para, valor);
-            RetornoUnidade.setText("Unidade convertida: " + resultado + " " + para);
+            ItemHistorico item = conversor.converterMassa(valor, de, para);
+            
+            RetornoUnidade.setText("Unidade convertida: " + item.getResultado() + " " + para);
+            historico.addElement(item);
         }
         catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null, "Digite um valor válido!");
         }
-        
+        catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage());
+        }
     }//GEN-LAST:event_btnConverterActionPerformed
 
     private void txtValorKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtValorKeyTyped
@@ -169,6 +132,12 @@ public class Massa extends javax.swing.JFrame {
         
         if (!c.equals('.') && !Character.isDigit(c)) evt.consume();
     }//GEN-LAST:event_txtValorKeyTyped
+
+    private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
+        int resposta = JOptionPane.showConfirmDialog(null, "Deseja limpar o histórico?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        
+        if (resposta == JOptionPane.YES_OPTION) historico.clear();
+    }//GEN-LAST:event_btnLimparActionPerformed
 
     /**
      * @param args the command line arguments
@@ -193,14 +162,18 @@ public class Massa extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JList<ItemHistorico> ListaHistorico;
     private javax.swing.JLabel RetornoUnidade;
     private javax.swing.JComboBox<String> SelectUnidade1;
     private javax.swing.JComboBox<String> SelectUnidade2;
     private javax.swing.JButton btnConverter;
+    private javax.swing.JButton btnLimpar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField txtValor;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,6 +4,11 @@
  */
 package com.mycompany.projetofinalobj1;
 
+import java.awt.Window;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import javax.swing.plaf.ColorUIResource;
+
 /**
  *
  * @author aluno
@@ -54,6 +59,7 @@ public class Principal extends javax.swing.JFrame {
 
         ModoEscuro.setText("Modo Escuro");
         ModoEscuro.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        ModoEscuro.addActionListener(this::ModoEscuroActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -100,6 +106,38 @@ public class Principal extends javax.swing.JFrame {
     private void btnTempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTempActionPerformed
         new Temperatura().setVisible(true);
     }//GEN-LAST:event_btnTempActionPerformed
+
+    private void mudarCores(ColorUIResource fundo, ColorUIResource campo, ColorUIResource texto) {
+        
+        UIManager.put("Panel.background", fundo);
+        UIManager.put("Label.foreground", texto);
+        
+        UIManager.put("TextField.background", campo);
+        UIManager.put("TextField.foreground", texto);
+        
+        UIManager.put("ComboBox.background", campo);
+        UIManager.put("ComboBox.foreground", texto);
+        
+        UIManager.put("List.background", campo);
+        UIManager.put("List.foreground", texto);
+        
+        SwingUtilities.updateComponentTreeUI(this);
+    }
+    
+    private void ModoEscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ModoEscuroActionPerformed
+        
+        if (ModoEscuro.isSelected()) {
+            ColorUIResource fundo = new ColorUIResource(45, 45, 45);
+            ColorUIResource campo = new ColorUIResource(70, 70, 70);   
+            ColorUIResource texto = new ColorUIResource(230, 230, 230); 
+            
+            mudarCores(fundo, campo, texto);
+            ModoEscuro.setText("Modo Claro");
+        } else {
+            mudarCores(null, null, null);
+            ModoEscuro.setText("Modo Escuro");
+        }
+    }//GEN-LAST:event_ModoEscuroActionPerformed
 
     /**
      * @param args the command line arguments
