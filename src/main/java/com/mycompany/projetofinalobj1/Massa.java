@@ -26,11 +26,60 @@ public class Massa extends javax.swing.JFrame {
         double unidadeInicial = 0;
         
         switch (de) {
-            case "Metro":
-                metros = valor;
+            case "Miligrama":
+                unidadeInicial = valor / 1000;
                 break;
-            case ""
+            case "Centigrama":
+                unidadeInicial = valor / 100;
+                break;
+            case "Decigrama":
+                unidadeInicial = valor / 10;
+                break;
+            case "Grama":
+                unidadeInicial = valor;
+                break;
+            case "Decagrama":
+                unidadeInicial = valor * 10;
+                break;
+            case "Hectograma":
+                unidadeInicial = valor * 100;
+                break;
+            case "Quilograma":
+                unidadeInicial = valor * 1000;
+                break;
+            case "Tonelada":
+                unidadeInicial = valor * 1000000;
+                break;
+        
         }
+        
+        switch (para) {
+            case "Miligrama":
+                return unidadeInicial * 1000;
+
+            case "Centigrama":
+                return unidadeInicial * 100;
+
+            case "Decigrama":
+                return unidadeInicial * 10;
+
+            case "Grama":
+                return unidadeInicial;
+
+            case "Decagrama":
+                return unidadeInicial / 10;
+
+            case "Hectograma":
+                return unidadeInicial / 100;
+
+            case "Quilograma":
+                return unidadeInicial / 1000;
+
+            case "Tonelada":
+                return unidadeInicial / 1000000;
+        }
+
+        return 0;
     }
 
     /**
@@ -85,6 +134,9 @@ public class Massa extends javax.swing.JFrame {
         getContentPane().add(btnConverter);
 
         RetornoUnidade.setText("Unidade convertida: ");
+        RetornoUnidade.setMaximumSize(new java.awt.Dimension(300, 16));
+        RetornoUnidade.setMinimumSize(new java.awt.Dimension(300, 16));
+        RetornoUnidade.setPreferredSize(new java.awt.Dimension(300, 16));
         getContentPane().add(RetornoUnidade);
 
         pack();
@@ -101,8 +153,15 @@ public class Massa extends javax.swing.JFrame {
             return;
         }
         
+        try {
+            double valor = Double.parseDouble(txtValor.getText());
+            double resultado = converter(de, para, valor);
+            RetornoUnidade.setText("Unidade convertida: " + resultado + " " + para);
+        }
+        catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(null, "Digite um valor válido!");
+        }
         
-
     }//GEN-LAST:event_btnConverterActionPerformed
 
     private void txtValorKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtValorKeyTyped
