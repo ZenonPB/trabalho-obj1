@@ -11,6 +11,7 @@ package com.mycompany.projetofinalobj1;
 public class ProjetoFinalObj1 {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        Principal principal = new Principal();
+        principal.setVisible(true);
     }
 }

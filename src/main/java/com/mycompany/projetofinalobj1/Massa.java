@@ -4,6 +4,8 @@
  */
 package com.mycompany.projetofinalobj1;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author aluno
@@ -18,6 +20,18 @@ public class Massa extends javax.swing.JFrame {
     public Massa() {
         initComponents();
     }
+    
+    public double converter(String de, String para, double valor) {
+        
+        double unidadeInicial = 0;
+        
+        switch (de) {
+            case "Metro":
+                metros = valor;
+                break;
+            case ""
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,21 +42,74 @@ public class Massa extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jLabel1 = new javax.swing.JLabel();
+        txtValor = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        SelectUnidade1 = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        SelectUnidade2 = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        btnConverter = new javax.swing.JButton();
+        RetornoUnidade = new javax.swing.JLabel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 689, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 446, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Massa");
+        getContentPane().setLayout(new java.awt.GridLayout(5, 2, 10, 10));
+
+        jLabel1.setText("Valor:");
+        getContentPane().add(jLabel1);
+
+        txtValor.setColumns(10);
+        txtValor.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtValorKeyTyped(evt);
+            }
+        });
+        getContentPane().add(txtValor);
+
+        jLabel2.setText("Converter de:");
+        getContentPane().add(jLabel2);
+
+        SelectUnidade1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Miligrama", "Centigrama", "Decigrama", "Grama", "Decagrama", "Hectograma", "Quilograma", "Tonelada" }));
+        getContentPane().add(SelectUnidade1);
+
+        jLabel3.setText("Para:");
+        getContentPane().add(jLabel3);
+
+        SelectUnidade2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Miligrama", "Centigrama", "Decigrama", "Grama", "Decagrama", "Hectograma", "Quilograma", "Tonelada" }));
+        getContentPane().add(SelectUnidade2);
+        getContentPane().add(jLabel4);
+
+        btnConverter.setText("Converter");
+        btnConverter.addActionListener(this::btnConverterActionPerformed);
+        getContentPane().add(btnConverter);
+
+        RetornoUnidade.setText("Unidade convertida: ");
+        getContentPane().add(RetornoUnidade);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnConverterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConverterActionPerformed
+        String de = SelectUnidade1.getSelectedItem().toString();
+        String para = SelectUnidade2.getSelectedItem().toString();
+        
+        // alerta
+        if (de.equals(para)) {
+            JOptionPane.showMessageDialog(null, "Selecione unidades diferentes!");
+            return;
+        }
+        
+        
+
+    }//GEN-LAST:event_btnConverterActionPerformed
+
+    private void txtValorKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtValorKeyTyped
+        Character c = evt.getKeyChar();
+        
+        if (!c.equals('.') && !Character.isDigit(c)) evt.consume();
+    }//GEN-LAST:event_txtValorKeyTyped
 
     /**
      * @param args the command line arguments
@@ -50,9 +117,6 @@ public class Massa extends javax.swing.JFrame {
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -70,5 +134,14 @@ public class Massa extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel RetornoUnidade;
+    private javax.swing.JComboBox<String> SelectUnidade1;
+    private javax.swing.JComboBox<String> SelectUnidade2;
+    private javax.swing.JButton btnConverter;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JTextField txtValor;
     // End of variables declaration//GEN-END:variables
 }

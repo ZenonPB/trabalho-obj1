@@ -4,6 +4,8 @@
  */
 package com.mycompany.projetofinalobj1;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author aluno
@@ -28,76 +30,71 @@ public class Distância extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtValor = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
         SelectUnidade1 = new javax.swing.JComboBox<>();
-        TextoUnidade1 = new javax.swing.JLabel();
-        TextoUnidade2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
         SelectUnidade2 = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        btnConverter = new javax.swing.JButton();
         RetornoUnidade = new javax.swing.JLabel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Distância");
+        getContentPane().setLayout(new java.awt.GridLayout(5, 2, 10, 10));
+
+        jLabel1.setText("Valor:");
+        getContentPane().add(jLabel1);
+
+        txtValor.setColumns(10);
+        txtValor.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtValorKeyTyped(evt);
+            }
+        });
+        getContentPane().add(txtValor);
+
+        jLabel2.setText("Converter de:");
+        getContentPane().add(jLabel2);
 
         SelectUnidade1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Picômetro", "Nanômetro", "Micrômetro", "Milímetro", "Centímetro", "Decímetro", "Metro", "Decâmetro", "Hectômetro", "Quilômetro", "Megâmetro", "Gigâmetro", "Terâmetro" }));
+        getContentPane().add(SelectUnidade1);
 
-        TextoUnidade1.setText("Selecione a unidade que vocẽ deseja coverter:");
-
-        TextoUnidade2.setText("Selecione a unidade que vocẽ deseja:");
+        jLabel3.setText("Para:");
+        getContentPane().add(jLabel3);
 
         SelectUnidade2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Picômetro", "Nanômetro", "Micrômetro", "Milímetro", "Centímetro", "Decímetro", "Metro", "Decâmetro", "Hectômetro", "Quilômetro", "Megâmetro", "Gigâmetro", "Terâmetro" }));
+        getContentPane().add(SelectUnidade2);
+        getContentPane().add(jLabel4);
+
+        btnConverter.setText("Converter");
+        btnConverter.addActionListener(this::btnConverterActionPerformed);
+        getContentPane().add(btnConverter);
 
         RetornoUnidade.setText("Unidade convertida: ");
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(RetornoUnidade, javax.swing.GroupLayout.PREFERRED_SIZE, 235, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(TextoUnidade1)
-                            .addComponent(TextoUnidade2))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(SelectUnidade1, 0, 150, Short.MAX_VALUE)
-                            .addComponent(SelectUnidade2, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(23, 379, Short.MAX_VALUE))))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(TextoUnidade1)
-                    .addComponent(SelectUnidade1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(69, 69, 69)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(TextoUnidade2)
-                    .addComponent(SelectUnidade2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(48, 48, 48)
-                .addComponent(RetornoUnidade, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(144, Short.MAX_VALUE))
-        );
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
+        getContentPane().add(RetornoUnidade);
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnConverterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConverterActionPerformed
+        String de = SelectUnidade1.getSelectedItem().toString();
+        String para = SelectUnidade2.getSelectedItem().toString();
+        
+        // alerta
+        if (de.equals(para)) {
+            JOptionPane.showMessageDialog(null, "Selecione unidades diferentes!");
+            return;
+        }
+    }//GEN-LAST:event_btnConverterActionPerformed
+
+    private void txtValorKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtValorKeyTyped
+        Character c = evt.getKeyChar();
+        
+        if (!c.equals('.') && !Character.isDigit(c)) evt.consume();
+    }//GEN-LAST:event_txtValorKeyTyped
 
     /**
      * @param args the command line arguments
@@ -105,9 +102,6 @@ public class Distância extends javax.swing.JFrame {
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -128,8 +122,11 @@ public class Distância extends javax.swing.JFrame {
     private javax.swing.JLabel RetornoUnidade;
     private javax.swing.JComboBox<String> SelectUnidade1;
     private javax.swing.JComboBox<String> SelectUnidade2;
-    private javax.swing.JLabel TextoUnidade1;
-    private javax.swing.JLabel TextoUnidade2;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JButton btnConverter;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JTextField txtValor;
     // End of variables declaration//GEN-END:variables
 }
