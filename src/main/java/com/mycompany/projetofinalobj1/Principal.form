@@ -30,7 +30,7 @@
                   <Component id="btnDist" alignment="2" min="-2" pref="190" max="-2" attributes="0"/>
                   <Component id="btnMass" alignment="2" min="-2" pref="190" max="-2" attributes="0"/>
                   <Component id="btnTemp" alignment="2" min="-2" pref="190" max="-2" attributes="0"/>
-                  <Component id="ModoEscuro" alignment="2" min="-2" pref="190" max="-2" attributes="0"/>
+                  <Component id="modoEscuro" alignment="2" min="-2" pref="190" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="60" max="32767" attributes="0"/>
           </Group>
@@ -48,7 +48,7 @@
               <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
               <Component id="btnTemp" min="-2" pref="34" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-              <Component id="ModoEscuro" min="-2" pref="34" max="-2" attributes="0"/>
+              <Component id="modoEscuro" min="-2" pref="34" max="-2" attributes="0"/>
               <EmptySpace min="25" max="32767" attributes="0"/>
           </Group>
       </Group>
@@ -103,7 +103,7 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnTempActionPerformed"/>
       </Events>
     </Component>
-    <Component class="javax.swing.JToggleButton" name="ModoEscuro">
+    <Component class="javax.swing.JToggleButton" name="modoEscuro">
       <Properties>
         <Property name="text" type="java.lang.String" value="Modo Escuro"/>
         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
@@ -113,7 +113,7 @@
         </Property>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ModoEscuroActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="modoEscuroActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

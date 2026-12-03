@@ -37,7 +37,7 @@ public class Principal extends javax.swing.JFrame {
         btnDist = new javax.swing.JButton();
         btnMass = new javax.swing.JButton();
         btnTemp = new javax.swing.JButton();
-        ModoEscuro = new javax.swing.JToggleButton();
+        modoEscuro = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -57,9 +57,9 @@ public class Principal extends javax.swing.JFrame {
         btnTemp.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnTemp.addActionListener(this::btnTempActionPerformed);
 
-        ModoEscuro.setText("Modo Escuro");
-        ModoEscuro.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        ModoEscuro.addActionListener(this::ModoEscuroActionPerformed);
+        modoEscuro.setText("Modo Escuro");
+        modoEscuro.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        modoEscuro.addActionListener(this::modoEscuroActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -72,7 +72,7 @@ public class Principal extends javax.swing.JFrame {
                     .addComponent(btnDist, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnMass, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnTemp, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(ModoEscuro, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(modoEscuro, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -87,7 +87,7 @@ public class Principal extends javax.swing.JFrame {
                 .addGap(20, 20, 20)
                 .addComponent(btnTemp, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(30, 30, 30)
-                .addComponent(ModoEscuro, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(modoEscuro, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -96,15 +96,15 @@ public class Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDistActionPerformed
-        new Distância(this).setVisible(true);
+        new Distancia(modoEscuro.getText()).setVisible(true);
     }//GEN-LAST:event_btnDistActionPerformed
 
     private void btnMassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMassActionPerformed
-        new Massa(this).setVisible(true);
+        new Massa(modoEscuro.getText()).setVisible(true);
     }//GEN-LAST:event_btnMassActionPerformed
 
     private void btnTempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTempActionPerformed
-        new Temperatura(this).setVisible(true);
+        new Temperatura(modoEscuro.getText()).setVisible(true);
     }//GEN-LAST:event_btnTempActionPerformed
 
     private void mudarCores(ColorUIResource fundo, ColorUIResource campo, ColorUIResource texto) {
@@ -124,23 +124,23 @@ public class Principal extends javax.swing.JFrame {
         SwingUtilities.updateComponentTreeUI(this);
     }
     
-    private void ModoEscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ModoEscuroActionPerformed
+    private void modoEscuroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modoEscuroActionPerformed
         
-        if (ModoEscuro.isSelected()) {
+        if (modoEscuro.isSelected()) {
             ColorUIResource fundo = new ColorUIResource(45, 45, 45);
             ColorUIResource campo = new ColorUIResource(70, 70, 70);   
             ColorUIResource texto = new ColorUIResource(230, 230, 230); 
             
             mudarCores(fundo, campo, texto);
-            ModoEscuro.setText("Modo Claro");
+            modoEscuro.setText("Modo Claro");
         } else {
             mudarCores(null, null, null);
-            ModoEscuro.setText("Modo Escuro");
+            modoEscuro.setText("Modo Escuro");
         }
-    }//GEN-LAST:event_ModoEscuroActionPerformed
+    }//GEN-LAST:event_modoEscuroActionPerformed
     
     public String getModo(){
-        return ModoEscuro.getText();
+        return modoEscuro.getText();
     }
     
     /**
@@ -169,10 +169,10 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JToggleButton ModoEscuro;
     private javax.swing.JButton btnDist;
     private javax.swing.JButton btnMass;
     private javax.swing.JButton btnTemp;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JToggleButton modoEscuro;
     // End of variables declaration//GEN-END:variables
 }

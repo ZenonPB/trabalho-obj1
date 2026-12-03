@@ -19,16 +19,22 @@ public class Temperatura extends javax.swing.JFrame {
 
     private Conversor conversor = new Conversor();
     private DefaultListModel<ItemHistorico> historico = new DefaultListModel<>();
-    private Principal principal;
+    private String modo;
 
     /**
      * Creates new form Temperatura
      */
-    public Temperatura(Principal principal) {
+    public Temperatura(String modo) {
         initComponents();
         ListaHistorico.setModel(historico);
         getRootPane().setDefaultButton(btnConverter); // Enter converte
-        this.principal = principal;
+        this.modo = modo;
+    }
+    
+    public Temperatura() {
+        initComponents();
+        ListaHistorico.setModel(historico);
+        getRootPane().setDefaultButton(btnConverter); // Enter converte
     }
 
     /**
@@ -110,7 +116,6 @@ public class Temperatura extends javax.swing.JFrame {
     private void btnConverterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConverterActionPerformed
         String de = SelectUnidade1.getSelectedItem().toString();
         String para = SelectUnidade2.getSelectedItem().toString();
-        String modo = principal.getModo();
         
         // alerta
         if (de.equals(para)) {
@@ -131,7 +136,13 @@ public class Temperatura extends javax.swing.JFrame {
             historico.addElement(item);
         }
         catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "Digite um valor válido!");
+            if (modo.equals("Modo Escuro")){
+                JOptionPane.showMessageDialog(null, "Digite um valor válido!");
+            }else{
+                JLabel label = new JLabel("Digite um valor válido!");
+                label.setForeground(Color.WHITE);
+                JOptionPane.showMessageDialog(null, label);
+            }
         }
         catch (IllegalArgumentException e) {
             JOptionPane.showMessageDialog(null, e.getMessage());
@@ -145,7 +156,15 @@ public class Temperatura extends javax.swing.JFrame {
     }//GEN-LAST:event_txtValorKeyTyped
 
     private void btnLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimparActionPerformed
-        int resposta = JOptionPane.showConfirmDialog(null, "Deseja limpar o histórico?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        int resposta;
+        
+        if (modo.equals("Modo Escuro")){
+                resposta = JOptionPane.showConfirmDialog(null, "Deseja limpar o histórico?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        }else{
+            JLabel label = new JLabel("Deseja limpar o histórico?");
+            label.setForeground(Color.WHITE);
+            resposta = JOptionPane.showConfirmDialog(null, label, "Confirmar", JOptionPane.YES_NO_OPTION);
+        }
         
         if (resposta == JOptionPane.YES_OPTION) historico.clear();
     }//GEN-LAST:event_btnLimparActionPerformed
@@ -169,7 +188,7 @@ public class Temperatura extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Temperatura(new Principal()).setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Temperatura().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
