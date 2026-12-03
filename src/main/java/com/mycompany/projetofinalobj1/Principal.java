@@ -96,15 +96,15 @@ public class Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDistActionPerformed
-        new Distância().setVisible(true);
+        new Distância(this).setVisible(true);
     }//GEN-LAST:event_btnDistActionPerformed
 
     private void btnMassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMassActionPerformed
-        new Massa().setVisible(true);
+        new Massa(this).setVisible(true);
     }//GEN-LAST:event_btnMassActionPerformed
 
     private void btnTempActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTempActionPerformed
-        new Temperatura().setVisible(true);
+        new Temperatura(this).setVisible(true);
     }//GEN-LAST:event_btnTempActionPerformed
 
     private void mudarCores(ColorUIResource fundo, ColorUIResource campo, ColorUIResource texto) {
@@ -138,7 +138,11 @@ public class Principal extends javax.swing.JFrame {
             ModoEscuro.setText("Modo Escuro");
         }
     }//GEN-LAST:event_ModoEscuroActionPerformed
-
+    
+    public String getModo(){
+        return ModoEscuro.getText();
+    }
+    
     /**
      * @param args the command line arguments
      */

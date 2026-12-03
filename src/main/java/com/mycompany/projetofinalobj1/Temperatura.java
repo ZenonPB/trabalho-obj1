@@ -4,7 +4,9 @@
  */
 package com.mycompany.projetofinalobj1;
 
+import java.awt.Color;
 import javax.swing.DefaultListModel;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 
 /**
@@ -17,14 +19,16 @@ public class Temperatura extends javax.swing.JFrame {
 
     private Conversor conversor = new Conversor();
     private DefaultListModel<ItemHistorico> historico = new DefaultListModel<>();
+    private Principal principal;
 
     /**
      * Creates new form Temperatura
      */
-    public Temperatura() {
+    public Temperatura(Principal principal) {
         initComponents();
         ListaHistorico.setModel(historico);
         getRootPane().setDefaultButton(btnConverter); // Enter converte
+        this.principal = principal;
     }
 
     /**
@@ -106,10 +110,17 @@ public class Temperatura extends javax.swing.JFrame {
     private void btnConverterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConverterActionPerformed
         String de = SelectUnidade1.getSelectedItem().toString();
         String para = SelectUnidade2.getSelectedItem().toString();
+        String modo = principal.getModo();
         
         // alerta
         if (de.equals(para)) {
-            JOptionPane.showMessageDialog(null, "Selecione unidades diferentes!");
+            if (modo.equals("Modo Escuro")){
+                JOptionPane.showMessageDialog(null, "Selecione unidades diferentes!");
+            } else{
+                JLabel label = new JLabel("Selecione unidades diferentes!");
+                label.setForeground(Color.WHITE);
+                JOptionPane.showMessageDialog(null, label);
+            }
             return;
         }
         
@@ -158,7 +169,7 @@ public class Temperatura extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Temperatura().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new Temperatura(new Principal()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
